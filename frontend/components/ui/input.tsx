@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useId } from "react";
 
 export interface InputProps
   extends React.InputHTMLAttributes<HTMLInputElement> {
@@ -10,16 +10,20 @@ export interface InputProps
 }
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className = "", label, error, hint, ...props }, ref) => {
+  ({ className = "", label, error, hint, id, ...props }, ref) => {
+    const generatedId = useId();
+    const inputId = id ?? generatedId;
+
     return (
       <div className="w-full">
         {label && (
-          <label className="block text-xs font-semibold text-gray-700 mb-1">
+          <label htmlFor={inputId} className="block text-xs font-semibold text-gray-700 mb-1">
             {label}
           </label>
         )}
         <input
           ref={ref}
+          id={inputId}
           className={`w-full px-3.5 py-2.5 bg-white border border-gray-200 rounded-xl text-sm text-[#1B2B4B] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500/30 focus:border-orange-500 transition-all ${className}`}
           {...props}
         />

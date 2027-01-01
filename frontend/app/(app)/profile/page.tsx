@@ -215,8 +215,8 @@ export default function ProfilePage() {
                   <Input label="Full name" value={form.full_name} onChange={(e) => set("full_name", e.target.value)} placeholder="Your full name" />
                   <Input label="Age" type="number" value={form.age} onChange={(e) => set("age", e.target.value)} placeholder="e.g. 28" />
                   <div className="space-y-1.5">
-                    <label className="block text-sm font-medium text-ink-navy">Gender</label>
-                    <select value={form.gender} onChange={(e) => set("gender", e.target.value)} className="block w-full rounded-lg border-2 border-ink-navy/15 bg-white px-3.5 py-2.5 text-sm text-ink-navy focus:border-signal-orange focus:outline-none">
+                    <label htmlFor="profile-gender" className="block text-sm font-medium text-ink-navy">Gender</label>
+                    <select id="profile-gender" value={form.gender} onChange={(e) => set("gender", e.target.value)} className="block w-full rounded-lg border-2 border-ink-navy/15 bg-white px-3.5 py-2.5 text-sm text-ink-navy focus:border-signal-orange focus:outline-none">
                       <option value="">Select gender</option>
                       <option value="male">Male</option>
                       <option value="female">Female</option>
@@ -224,8 +224,8 @@ export default function ProfilePage() {
                     </select>
                   </div>
                   <div className="space-y-1.5">
-                    <label className="block text-sm font-medium text-ink-navy">Social category</label>
-                    <select value={form.social_category} onChange={(e) => set("social_category", e.target.value)} className="block w-full rounded-lg border-2 border-ink-navy/15 bg-white px-3.5 py-2.5 text-sm text-ink-navy focus:border-signal-orange focus:outline-none">
+                    <label htmlFor="profile-social-category" className="block text-sm font-medium text-ink-navy">Social category</label>
+                    <select id="profile-social-category" value={form.social_category} onChange={(e) => set("social_category", e.target.value)} className="block w-full rounded-lg border-2 border-ink-navy/15 bg-white px-3.5 py-2.5 text-sm text-ink-navy focus:border-signal-orange focus:outline-none">
                       <option value="">Select category</option>
                       <option value="general">General</option>
                       <option value="obc">OBC</option>
@@ -235,8 +235,8 @@ export default function ProfilePage() {
                     </select>
                   </div>
                   <div className="space-y-1.5">
-                    <label className="block text-sm font-medium text-ink-navy">Education level</label>
-                    <select value={form.education_level} onChange={(e) => set("education_level", e.target.value)} className="block w-full rounded-lg border-2 border-ink-navy/15 bg-white px-3.5 py-2.5 text-sm text-ink-navy focus:border-signal-orange focus:outline-none">
+                    <label htmlFor="profile-education-level" className="block text-sm font-medium text-ink-navy">Education level</label>
+                    <select id="profile-education-level" value={form.education_level} onChange={(e) => set("education_level", e.target.value)} className="block w-full rounded-lg border-2 border-ink-navy/15 bg-white px-3.5 py-2.5 text-sm text-ink-navy focus:border-signal-orange focus:outline-none">
                       <option value="">Select level</option>
                       <option value="none">No formal education</option>
                       <option value="primary">Primary (up to 5th)</option>
@@ -260,8 +260,8 @@ export default function ProfilePage() {
                 <p className="mt-1 text-sm text-slate-blue">State and district determine state-specific scheme eligibility.</p>
                 <div className="mt-5 grid gap-4 sm:grid-cols-2">
                   <div className="space-y-1.5">
-                    <label className="block text-sm font-medium text-ink-navy">State</label>
-                    <select value={form.state} onChange={(e) => set("state", e.target.value)} className="block w-full rounded-lg border-2 border-ink-navy/15 bg-white px-3.5 py-2.5 text-sm text-ink-navy focus:border-signal-orange focus:outline-none">
+                    <label htmlFor="profile-state" className="block text-sm font-medium text-ink-navy">State</label>
+                    <select id="profile-state" value={form.state} onChange={(e) => set("state", e.target.value)} className="block w-full rounded-lg border-2 border-ink-navy/15 bg-white px-3.5 py-2.5 text-sm text-ink-navy focus:border-signal-orange focus:outline-none">
                       <option value="">Select state</option>
                       {["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Delhi","Jammu & Kashmir","Ladakh"].map(s => (
                         <option key={s} value={s}>{s}</option>
@@ -281,8 +281,8 @@ export default function ProfilePage() {
                 <div className="mt-5 grid gap-4 sm:grid-cols-2">
                   <Input label="Annual household income (₹)" type="number" value={form.annual_income} onChange={(e) => set("annual_income", e.target.value)} placeholder="e.g. 300000" hint="Total income from all sources" />
                   <div className="space-y-1.5">
-                    <label className="block text-sm font-medium text-ink-navy">Occupation</label>
-                    <select value={form.occupation} onChange={(e) => set("occupation", e.target.value)} className="block w-full rounded-lg border-2 border-ink-navy/15 bg-white px-3.5 py-2.5 text-sm text-ink-navy focus:border-signal-orange focus:outline-none">
+                    <label htmlFor="profile-occupation" className="block text-sm font-medium text-ink-navy">Occupation</label>
+                    <select id="profile-occupation" value={form.occupation} onChange={(e) => set("occupation", e.target.value)} className="block w-full rounded-lg border-2 border-ink-navy/15 bg-white px-3.5 py-2.5 text-sm text-ink-navy focus:border-signal-orange focus:outline-none">
                       <option value="">Select occupation</option>
                       <option value="farmer">Farmer</option>
                       <option value="daily_wage">Daily wage worker</option>

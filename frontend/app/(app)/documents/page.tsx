@@ -516,10 +516,11 @@ export default function DocumentsPage() {
                   {/* If income certificate */}
                   {reviewingDoc.doc_type === "income_certificate" && (
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-semibold text-gray-700">
+                      <label htmlFor="document-annual-income" className="block text-xs font-semibold text-gray-700">
                         Annual household income (₹)
                       </label>
                       <input
+                        id="document-annual-income"
                         type="number"
                         className="block w-full rounded-lg border-2 border-ink-navy/15 bg-white px-3.5 py-2.5 text-sm text-ink-navy focus:border-signal-orange focus:outline-none"
                         value={confirmingValue}
@@ -532,10 +533,11 @@ export default function DocumentsPage() {
                   {/* If caste certificate */}
                   {reviewingDoc.doc_type === "caste_certificate" && (
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-semibold text-gray-700">
+                      <label htmlFor="document-social-category" className="block text-xs font-semibold text-gray-700">
                         Social category
                       </label>
                       <select
+                        id="document-social-category"
                         className="block w-full rounded-lg border-2 border-ink-navy/15 bg-white px-3.5 py-2.5 text-sm text-ink-navy focus:border-signal-orange focus:outline-none"
                         value={confirmingValue}
                         onChange={(e) => setConfirmingValue(e.target.value)}
@@ -552,10 +554,11 @@ export default function DocumentsPage() {
                   {/* If disability certificate */}
                   {reviewingDoc.doc_type === "disability_certificate" && (
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-semibold text-gray-700">
+                      <label htmlFor="document-disability-type" className="block text-xs font-semibold text-gray-700">
                         Disability type
                       </label>
                       <select
+                        id="document-disability-type"
                         className="block w-full rounded-lg border-2 border-ink-navy/15 bg-white px-3.5 py-2.5 text-sm text-ink-navy focus:border-signal-orange focus:outline-none"
                         value={confirmingValue}
                         onChange={(e) => setConfirmingValue(e.target.value)}
@@ -579,9 +582,9 @@ export default function DocumentsPage() {
 
                   {/* Display extracted OCR text */}
                   <div className="space-y-1.5">
-                    <label className="block text-xs font-semibold text-gray-700">
+                    <p className="block text-xs font-semibold text-gray-700">
                       Extracted Text (OCR Result)
-                    </label>
+                    </p>
                     {reviewingDoc.extracted_data?.raw_text ? (
                       <div className="max-h-40 overflow-y-auto rounded-lg border border-ink-navy/10 bg-warm-paper/30 p-3 text-xs font-mono text-slate-blue whitespace-pre-wrap leading-relaxed">
                         {reviewingDoc.extracted_data.raw_text}

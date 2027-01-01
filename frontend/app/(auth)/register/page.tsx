@@ -184,8 +184,8 @@ export default function RegisterPage() {
                   <p className="text-sm text-slate-blue">Basic details help us find the right schemes.</p>
                   <Input label="Date of birth" type="date" value={form.age} onChange={(e) => update("age", e.target.value)} />
                   <div className="space-y-1.5">
-                    <label className="block text-sm font-medium text-ink-navy">Gender</label>
-                    <select className="block w-full rounded-lg border-2 border-ink-navy/15 bg-white px-3.5 py-2.5 text-sm text-ink-navy focus:border-signal-orange focus:outline-none" value={form.gender} onChange={(e) => update("gender", e.target.value as CitizenProfile["gender"])}>
+                    <label htmlFor="register-gender" className="block text-sm font-medium text-ink-navy">Gender</label>
+                    <select id="register-gender" className="block w-full rounded-lg border-2 border-ink-navy/15 bg-white px-3.5 py-2.5 text-sm text-ink-navy focus:border-signal-orange focus:outline-none" value={form.gender} onChange={(e) => update("gender", e.target.value as CitizenProfile["gender"])}>
                       <option value="">Select gender</option>
                       <option value="male">Male</option>
                       <option value="female">Female</option>
@@ -193,15 +193,15 @@ export default function RegisterPage() {
                     </select>
                   </div>
                   <div className="space-y-1.5">
-                    <label className="block text-sm font-medium text-ink-navy">Social category</label>
-                    <select className="block w-full rounded-lg border-2 border-ink-navy/15 bg-white px-3.5 py-2.5 text-sm text-ink-navy focus:border-signal-orange focus:outline-none" value={form.social_category} onChange={(e) => update("social_category", e.target.value as CitizenProfile["social_category"])}>
+                    <label htmlFor="register-social-category" className="block text-sm font-medium text-ink-navy">Social category</label>
+                    <select id="register-social-category" className="block w-full rounded-lg border-2 border-ink-navy/15 bg-white px-3.5 py-2.5 text-sm text-ink-navy focus:border-signal-orange focus:outline-none" value={form.social_category} onChange={(e) => update("social_category", e.target.value as CitizenProfile["social_category"])}>
                       <option value="">Select category</option>
                       <option value="general">General</option><option value="obc">OBC</option><option value="sc">SC</option><option value="st">ST</option><option value="ews">EWS</option>
                     </select>
                   </div>
                   <div className="space-y-1.5">
-                    <label className="block text-sm font-medium text-ink-navy">State of residence</label>
-                    <select className="block w-full rounded-lg border-2 border-ink-navy/15 bg-white px-3.5 py-2.5 text-sm text-ink-navy focus:border-signal-orange focus:outline-none" value={form.state} onChange={(e) => update("state", e.target.value)}>
+                    <label htmlFor="register-state" className="block text-sm font-medium text-ink-navy">State of residence</label>
+                    <select id="register-state" className="block w-full rounded-lg border-2 border-ink-navy/15 bg-white px-3.5 py-2.5 text-sm text-ink-navy focus:border-signal-orange focus:outline-none" value={form.state} onChange={(e) => update("state", e.target.value)}>
                       <option value="">Select state</option>
                       <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option>
                       <option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option>
@@ -226,8 +226,8 @@ export default function RegisterPage() {
                   <p className="text-sm text-slate-blue">Used to determine means-tested scheme eligibility.</p>
                   <Input label="Annual household income (₹)" type="number" placeholder="e.g. 300000" value={form.annual_income} onChange={(e) => update("annual_income", e.target.value)} />
                   <div className="space-y-1.5">
-                    <label className="block text-sm font-medium text-ink-navy">Occupation</label>
-                    <select className="block w-full rounded-lg border-2 border-ink-navy/15 bg-white px-3.5 py-2.5 text-sm text-ink-navy focus:border-signal-orange focus:outline-none" value={form.occupation} onChange={(e) => update("occupation", e.target.value as CitizenProfile["occupation"] | "")}>
+                    <label htmlFor="register-occupation" className="block text-sm font-medium text-ink-navy">Occupation</label>
+                    <select id="register-occupation" className="block w-full rounded-lg border-2 border-ink-navy/15 bg-white px-3.5 py-2.5 text-sm text-ink-navy focus:border-signal-orange focus:outline-none" value={form.occupation} onChange={(e) => update("occupation", e.target.value as CitizenProfile["occupation"] | "")}>
                       <option value="">Select occupation</option>
                       <option value="farmer">Farmer</option>
                       <option value="daily_wage">Daily wage worker</option>
@@ -239,8 +239,8 @@ export default function RegisterPage() {
                     </select>
                   </div>
                   <div className="space-y-1.5">
-                    <label className="block text-sm font-medium text-ink-navy">Education level</label>
-                    <select className="block w-full rounded-lg border-2 border-ink-navy/15 bg-white px-3.5 py-2.5 text-sm text-ink-navy focus:border-signal-orange focus:outline-none" value={form.education_level} onChange={(e) => update("education_level", e.target.value as CitizenProfile["education_level"] | "")}>
+                    <label htmlFor="register-education-level" className="block text-sm font-medium text-ink-navy">Education level</label>
+                    <select id="register-education-level" className="block w-full rounded-lg border-2 border-ink-navy/15 bg-white px-3.5 py-2.5 text-sm text-ink-navy focus:border-signal-orange focus:outline-none" value={form.education_level} onChange={(e) => update("education_level", e.target.value as CitizenProfile["education_level"] | "")}>
                       <option value="">Select education level</option>
                       <option value="none">No formal education</option>
                       <option value="primary">Primary</option>
@@ -257,15 +257,15 @@ export default function RegisterPage() {
                       <input type="checkbox" className="h-4 w-4 rounded border-ink-navy/20 text-signal-orange focus:ring-signal-orange" checked={form.has_bpl_card} onChange={(e) => update("has_bpl_card", e.target.checked)} />
                       <span className="text-sm text-ink-navy">I have a BPL (Below Poverty Line) ration card</span>
                     </label>
-                    <label className="flex items-center gap-3 rounded-lg bg-warm-paper/50 px-4 py-3">
-                      <select className="text-sm border-0 bg-transparent focus:ring-0" value={form.disability_status} onChange={(e) => update("disability_status", e.target.value as CitizenProfile["disability_status"])}>
+                    <div className="flex items-center gap-3 rounded-lg bg-warm-paper/50 px-4 py-3">
+                      <select aria-label="Disability status" className="text-sm border-0 bg-transparent focus:ring-0" value={form.disability_status} onChange={(e) => update("disability_status", e.target.value as CitizenProfile["disability_status"])}>
                         <option value="none">No disability</option>
                         <option value="physical">Physical disability (40%+)</option>
                         <option value="visual">Visual impairment</option>
                         <option value="hearing">Hearing impairment</option>
                         <option value="multiple">Multiple disabilities</option>
                       </select>
-                    </label>
+                    </div>
                   </div>
                 </div>
               )}
